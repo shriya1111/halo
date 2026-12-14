@@ -108,9 +108,9 @@ finetune:
   recipe: "projects/human-interpretability/recipe_mix.yaml"  # path of the Halo config you trained with
   command: "modal run projects/human-interpretability/run_modal.py --recipe recipe_mix.yaml --out him-mix --no-smoke"           # the training command you ran. Its seed goes in result.seed.
   dataset: "https://huggingface.co/datasets/dietWater/human-interpretability-meditation-data"           # where your FULL training dataset is, on HuggingFace
-  dataset_code: "projects/human-interpretability/data/build_dataset.py"  # path of the code that generated it
+  dataset_code: "projects/human-interpretability/data/build_mix.py"  # path of the code that generated it
   generated_with: ["Anthropic: Opus 5.5", "Astra: Astra 6.3"]  # models that generated the data, each as "<service>: <model>"
-  eval_command: "bash projects/human-interpretability/eval/run_eval.sh <base|adapter>"  # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_command: 'bash projects/human-interpretability/eval/run_eval.sh "${MODEL:-base}"'  # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "projects/human-interpretability/eval/meditationbench.jsonl"  # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: "https://x.com/shriyaedu/status/2132376988396716491"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
