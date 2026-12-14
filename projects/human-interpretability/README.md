@@ -25,7 +25,7 @@ flowchart LR
 pip install modal && modal setup        # Modal secret huggingface-secret (read) for downloads
 python data/build_dataset.py            # -> data/train.jsonl (deterministic, seed 42)
 python data/build_mix.py <chatgpt_train.jsonl>   # -> data/train_mix.jsonl (60/40 target, near-dup filtered)
-modal run run_modal.py --recipe recipe_mix.yaml --out him-mix --no-smoke   # Halo SFT, ~4.5 min train on H100
+modal run run_modal.py --recipe recipe_mix.yaml --out him-mix --no-smoke   # Halo SFT, ~6 min train on H100
 modal run run_modal.py::generate --adapter /mnt/halo/him-mix/checkpoint-222 --tag mix
 python eval/score_bench.py results/base.jsonl results/mix.jsonl
 # inside the Halo image with 1 GPU, one command per model:

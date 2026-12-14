@@ -28,7 +28,7 @@ MeditationBench keyword-rubric pair accuracy, base 0.156 → mix 0.542 (fraction
 bash projects/human-interpretability/eval/run_eval.sh dietWater/human-interpretability-meditation-qwen3-4b-lora
 ```
 
-1 GPU, measured on H100, about 6 minutes (run with `base` for the baseline). Training: `modal run projects/human-interpretability/run_modal.py --recipe recipe_mix.yaml --out him-mix --no-smoke` (about 5 minutes of training).
+1 GPU, measured on H100, about 6 minutes (run with `base` for the baseline). Training: `modal run projects/human-interpretability/run_modal.py --recipe recipe_mix.yaml --out him-mix --no-smoke` (about 6 minutes of training).
 
 ## What it builds on
 
