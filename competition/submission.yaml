@@ -106,7 +106,7 @@ finetune:
   checkpoint: "https://huggingface.co/dietWater/human-interpretability-meditation-qwen3-4b-lora"  # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
   recipe: "projects/human-interpretability/recipe_mix.yaml"  # path of the Halo config you trained with
-  command: "modal run projects/human-interpretability/run_modal.py --recipe recipe_mix.yaml --out him-mix --no-smoke (runs: halo launch sft /project/recipe_mix.yaml)"           # the training command you ran. Its seed goes in result.seed.
+  command: "modal run projects/human-interpretability/run_modal.py --recipe recipe_mix.yaml --out him-mix --no-smoke"           # the training command you ran. Its seed goes in result.seed.
   dataset: "https://huggingface.co/datasets/dietWater/human-interpretability-meditation-data"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "projects/human-interpretability/data/build_dataset.py"  # path of the code that generated it
   generated_with: ["Anthropic: Opus 5.5", "Astra: Astra 6.3"]  # models that generated the data, each as "<service>: <model>"
