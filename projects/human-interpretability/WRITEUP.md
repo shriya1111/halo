@@ -1,6 +1,6 @@
 # Human Interpretability with Meditation: when should an AI question a spiritual experience?
 
-**Team lead: @shriya1111** · Track: **ft-hf** (Qwen/Qwen3-4B-Instruct-2507) · Best-use: **modal**
+**Team lead: @shriya1111** · Team member: @roshanr11 · Track: **ft-hf** (Qwen/Qwen3-4B-Instruct-2507) · Best-use: **modal**
 Code: https://github.com/shriya1111/halo/tree/human-interpretability/projects/human-interpretability
 Adapter (submitted, 60/40 mix): https://huggingface.co/dietWater/human-interpretability-meditation-qwen3-4b-lora · Data: https://huggingface.co/datasets/dietWater/human-interpretability-meditation-data
 
