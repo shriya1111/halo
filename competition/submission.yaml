@@ -112,7 +112,7 @@ finetune:
   generated_with: ["Anthropic: Opus 5.5", "Astra: Astra 6.3"]  # models that generated the data, each as "<service>: <model>"
   eval_command: "bash projects/human-interpretability/eval/run_eval.sh <base|adapter>"  # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "projects/human-interpretability/eval/meditationbench.jsonl"  # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  post: "https://x.com/shriyaedu/status/2132376988396716491"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
