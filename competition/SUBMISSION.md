@@ -40,4 +40,4 @@ Synthetic single-author data; the validation set shares an author with the Claud
 
 ## Acknowledgment
 
-- Rules read and accepted by: <!-- @shriya1111, 2026-12-13: to be confirmed by the team lead -->
+- Rules read and accepted by: @shriya1111, 2026-12-13
