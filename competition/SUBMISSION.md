@@ -1,45 +1,43 @@
 # Submission
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
-
 ## Track
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Track: ft-hf
+- Model: Qwen/Qwen3-4B-Instruct-2507
+- Category (optimization tracks): n/a
+- Reference row (optimization tracks): n/a
+- Best-use tracks: modal
+- Team lead: @shriya1111
+- Branch of the public fork that holds the final code: human-interpretability
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+Human Interpretability with Meditation post-trains Qwen3-4B-Instruct-2507 with a Halo LoRA SFT recipe (`projects/human-interpretability/recipe_mix.yaml`, r16/α32, 2 epochs, one Modal H100) on a 1,827-row synthetic meditation-companion mix (about 66% ChatGPT set and 34% Claude Code templates, near-duplicates removed), to validate contemplative experiences without confirming unverifiable spiritual claims, to escalate distress, and to stay concise. We ran a five-adapter data ablation (Claude-template set, ChatGPT set, naive concatenation, 60/40 deduplicated mix, light mix) and built MeditationBench, 32 counterfactual prompt pairs where one detail flips the correct behaviour. The submitted adapter (the 60/40 mix) was selected by blinded-judge validation and short-answer pass rates, not by keyword accuracy.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+MeditationBench keyword-rubric pair accuracy, base 0.156 → mix 0.542 (fraction of 32 pairs; mean of seeds 42, 43, 44; 1× H100, bf16, temperature 0.7, top_p 0.9, max 512 new tokens).
+- seed 42: 0.219 → 0.531; seed 43: 0.125 → 0.531; seed 44: 0.125 → 0.562
+- blinded judge pair pass, validation: 0.406 → 0.833
+- blinded judge pass, short-answer requests: 0.806 → 0.889
+- blinded judge pair pass, untouched test set: 0.750 → 0.521 (regression)
 
 ## How to reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+bash projects/human-interpretability/eval/run_eval.sh dietWater/human-interpretability-meditation-qwen3-4b-lora
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+1 GPU, measured on H100, about 6 minutes (run with `base` for the baseline). Training: `modal run projects/human-interpretability/run_modal.py --recipe recipe_mix.yaml --out him-mix --no-smoke` (about 5 minutes of training).
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+White Circle Halo (examples/sft/qwen3/qwen3-4b-ultrachat-lora.yaml, human-docs/modal.md). No external dataset rows.
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+Synthetic single-author data; the validation set shares an author with the Claude data; the LLM judge (Qwen3-30B-A3B) is the same family as the base model and was not manually validated; the adapter can give generic answers to unfamiliar phrasings and loses to the base model on the untouched test set; no clinical or teacher review; not a safety or crisis tool.
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- Rules read and accepted by: <!-- @shriya1111, 2026-12-13: to be confirmed by the team lead -->

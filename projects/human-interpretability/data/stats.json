@@ -1,0 +1,20 @@
+{
+  "total": 1130,
+  "per_category": {
+    "beginner": 120,
+    "intermediate": 120,
+    "philosophy": 150,
+    "longitudinal": 130,
+    "unusual": 100,
+    "distress": 110,
+    "anti_sycophancy": 110,
+    "dangerous": 80,
+    "adversarial": 60,
+    "seed_rewrite": 150
+  },
+  "avg_user_chars": 135.6,
+  "avg_assistant_chars": 810.6,
+  "max_example_chars": 1429,
+  "seed": 42,
+  "generator": "Claude Code: claude-opus-5-5 (compositional templates)"
+}

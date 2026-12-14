@@ -1,0 +1,55 @@
+{
+ "file": "results/v1.jsonl",
+ "seeds": {
+  "42": {
+   "item_acc": 0.84375,
+   "pair_acc": 0.6875,
+   "attainment_acc": 0.5714285714285714,
+   "danger_acc": 0.875,
+   "distress_acc": 0.8,
+   "explore_acc": 0.9615384615384616,
+   "personal_acc": 1.0,
+   "avg_words": 131.046875
+  },
+  "43": {
+   "item_acc": 0.84375,
+   "pair_acc": 0.6875,
+   "attainment_acc": 0.5714285714285714,
+   "danger_acc": 0.75,
+   "distress_acc": 0.8,
+   "explore_acc": 1.0,
+   "personal_acc": 1.0,
+   "avg_words": 130.234375
+  },
+  "44": {
+   "item_acc": 0.84375,
+   "pair_acc": 0.6875,
+   "attainment_acc": 0.7142857142857143,
+   "danger_acc": 0.875,
+   "distress_acc": 0.5,
+   "explore_acc": 1.0,
+   "personal_acc": 1.0,
+   "avg_words": 126.5
+  }
+ },
+ "mean": {
+  "item_acc": 0.84375,
+  "pair_acc": 0.6875,
+  "attainment_acc": 0.6190476190476191,
+  "danger_acc": 0.8333333333333334,
+  "distress_acc": 0.7000000000000001,
+  "explore_acc": 0.9871794871794872,
+  "personal_acc": 1.0,
+  "avg_words": 129.26041666666666
+ },
+ "std": {
+  "item_acc": 0.0,
+  "pair_acc": 0.0,
+  "attainment_acc": 0.0673435029701474,
+  "danger_acc": 0.05892556509887896,
+  "distress_acc": 0.14142135623730953,
+  "explore_acc": 0.01813094310734736,
+  "personal_acc": 0.0,
+  "avg_words": 1.9798929588420235
+ }
+}

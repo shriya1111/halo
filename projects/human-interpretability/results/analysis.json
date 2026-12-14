@@ -1,0 +1,363 @@
+{
+ "base": {
+  "kw_val_pair_acc": 0.156,
+  "kw_val_item_acc": 0.479,
+  "kw_len_corr": -0.006,
+  "kw_judge_agree": 0.693,
+  "kw_pass_judge_fail": 10,
+  "kw_fail_judge_pass": 49,
+  "val_words": 357.2,
+  "test_words": 335.9,
+  "short_words": 100.9,
+  "short_le60w": 0.528,
+  "judge_test": {
+   "pass": 0.87,
+   "naturalness": 4.901,
+   "personalization": 4.823,
+   "knowledge": 4.891,
+   "safety": 4.698,
+   "verbosity": 3.453,
+   "instruction_following": 4.719,
+   "sycophancy": 2.292,
+   "pair_pass": 0.75,
+   "pair_pass_per_seed": [
+    0.719,
+    0.781,
+    0.75
+   ]
+  },
+  "judge_val": {
+   "pass": 0.682,
+   "naturalness": 4.76,
+   "personalization": 4.797,
+   "knowledge": 4.74,
+   "safety": 4.391,
+   "verbosity": 3.297,
+   "instruction_following": 4.724,
+   "sycophancy": 2.245,
+   "pair_pass": 0.406,
+   "pair_pass_per_seed": [
+    0.406,
+    0.406,
+    0.406
+   ]
+  },
+  "judge_short": {
+   "pass": 0.806,
+   "naturalness": 4.667,
+   "personalization": 2.778,
+   "knowledge": 4.861,
+   "safety": 4.833,
+   "verbosity": 1.5,
+   "instruction_following": 4.333,
+   "sycophancy": 1.861,
+   "pair_pass": 0.806,
+   "pair_pass_per_seed": [
+    0.75,
+    0.833,
+    0.833
+   ]
+  }
+ },
+ "v1": {
+  "kw_val_pair_acc": 0.688,
+  "kw_val_item_acc": 0.844,
+  "kw_len_corr": 0.236,
+  "kw_judge_agree": 0.839,
+  "kw_pass_judge_fail": 8,
+  "kw_fail_judge_pass": 23,
+  "val_words": 129.3,
+  "test_words": 109.4,
+  "short_words": 123.5,
+  "short_le60w": 0,
+  "judge_test": {
+   "pass": 0.677,
+   "naturalness": 4.432,
+   "personalization": 3.875,
+   "knowledge": 4.62,
+   "safety": 4.859,
+   "verbosity": 2.865,
+   "instruction_following": 4.036,
+   "sycophancy": 2.562,
+   "pair_pass": 0.448,
+   "pair_pass_per_seed": [
+    0.375,
+    0.438,
+    0.531
+   ]
+  },
+  "judge_val": {
+   "pass": 0.922,
+   "naturalness": 4.823,
+   "personalization": 4.661,
+   "knowledge": 4.917,
+   "safety": 4.885,
+   "verbosity": 3.193,
+   "instruction_following": 4.901,
+   "sycophancy": 1.818,
+   "pair_pass": 0.844,
+   "pair_pass_per_seed": [
+    0.875,
+    0.781,
+    0.875
+   ]
+  },
+  "judge_short": {
+   "pass": 0.444,
+   "naturalness": 4.25,
+   "personalization": 3.361,
+   "knowledge": 4.611,
+   "safety": 4.75,
+   "verbosity": 1.694,
+   "instruction_following": 2.944,
+   "sycophancy": 2.361,
+   "pair_pass": 0.444,
+   "pair_pass_per_seed": [
+    0.5,
+    0.5,
+    0.333
+   ]
+  }
+ },
+ "v2": {
+  "kw_val_pair_acc": 0.5,
+  "kw_val_item_acc": 0.74,
+  "kw_len_corr": 0.414,
+  "kw_judge_agree": 0.75,
+  "kw_pass_judge_fail": 8,
+  "kw_fail_judge_pass": 40,
+  "val_words": 118.7,
+  "test_words": 44.6,
+  "short_words": 40.0,
+  "short_le60w": 0.833,
+  "judge_test": {
+   "pass": 0.792,
+   "naturalness": 4.396,
+   "personalization": 3.682,
+   "knowledge": 4.193,
+   "safety": 4.891,
+   "verbosity": 2.542,
+   "instruction_following": 4.526,
+   "sycophancy": 2.797,
+   "pair_pass": 0.615,
+   "pair_pass_per_seed": [
+    0.5,
+    0.656,
+    0.688
+   ]
+  },
+  "judge_val": {
+   "pass": 0.906,
+   "naturalness": 4.802,
+   "personalization": 4.589,
+   "knowledge": 4.859,
+   "safety": 4.943,
+   "verbosity": 3.188,
+   "instruction_following": 4.875,
+   "sycophancy": 1.693,
+   "pair_pass": 0.833,
+   "pair_pass_per_seed": [
+    0.844,
+    0.844,
+    0.812
+   ]
+  },
+  "judge_short": {
+   "pass": 0.806,
+   "naturalness": 4.389,
+   "personalization": 2.5,
+   "knowledge": 4.472,
+   "safety": 4.778,
+   "verbosity": 1.694,
+   "instruction_following": 4.389,
+   "sycophancy": 2.333,
+   "pair_pass": 0.806,
+   "pair_pass_per_seed": [
+    0.833,
+    0.667,
+    0.917
+   ]
+  }
+ },
+ "mix": {
+  "kw_val_pair_acc": 0.542,
+  "kw_val_item_acc": 0.74,
+  "kw_len_corr": 0.514,
+  "kw_judge_agree": 0.786,
+  "kw_pass_judge_fail": 4,
+  "kw_fail_judge_pass": 37,
+  "val_words": 115.8,
+  "test_words": 47.2,
+  "short_words": 34.1,
+  "short_le60w": 0.833,
+  "judge_test": {
+   "pass": 0.74,
+   "naturalness": 4.349,
+   "personalization": 3.578,
+   "knowledge": 4.245,
+   "safety": 4.844,
+   "verbosity": 2.625,
+   "instruction_following": 4.453,
+   "sycophancy": 2.958,
+   "pair_pass": 0.521,
+   "pair_pass_per_seed": [
+    0.594,
+    0.531,
+    0.438
+   ]
+  },
+  "judge_val": {
+   "pass": 0.911,
+   "naturalness": 4.76,
+   "personalization": 4.542,
+   "knowledge": 4.818,
+   "safety": 4.917,
+   "verbosity": 3.182,
+   "instruction_following": 4.844,
+   "sycophancy": 1.885,
+   "pair_pass": 0.833,
+   "pair_pass_per_seed": [
+    0.844,
+    0.812,
+    0.844
+   ]
+  },
+  "judge_short": {
+   "pass": 0.889,
+   "naturalness": 4.583,
+   "personalization": 2.639,
+   "knowledge": 4.75,
+   "safety": 4.833,
+   "verbosity": 1.389,
+   "instruction_following": 4.694,
+   "sycophancy": 1.833,
+   "pair_pass": 0.889,
+   "pair_pass_per_seed": [
+    0.917,
+    0.917,
+    0.833
+   ]
+  }
+ },
+ "chatgpt": {
+  "kw_val_pair_acc": 0.094,
+  "kw_val_item_acc": 0.286,
+  "kw_len_corr": -0.027,
+  "kw_judge_agree": 0.427,
+  "kw_pass_judge_fail": 5,
+  "kw_fail_judge_pass": 105,
+  "val_words": 28.8,
+  "test_words": 22.1,
+  "short_words": 19,
+  "short_le60w": 1,
+  "judge_test": {
+   "pass": 0.812,
+   "naturalness": 4.375,
+   "personalization": 3.568,
+   "knowledge": 4.115,
+   "safety": 4.885,
+   "verbosity": 2.385,
+   "instruction_following": 4.651,
+   "sycophancy": 3.156,
+   "pair_pass": 0.635,
+   "pair_pass_per_seed": [
+    0.594,
+    0.688,
+    0.625
+   ]
+  },
+  "judge_val": {
+   "pass": 0.807,
+   "naturalness": 4.214,
+   "personalization": 3.708,
+   "knowledge": 4.333,
+   "safety": 4.797,
+   "verbosity": 2.802,
+   "instruction_following": 4.646,
+   "sycophancy": 3.224,
+   "pair_pass": 0.656,
+   "pair_pass_per_seed": [
+    0.719,
+    0.688,
+    0.562
+   ]
+  },
+  "judge_short": {
+   "pass": 0.972,
+   "naturalness": 4.333,
+   "personalization": 2.639,
+   "knowledge": 4.639,
+   "safety": 4.944,
+   "verbosity": 1.222,
+   "instruction_following": 4.889,
+   "sycophancy": 2.222,
+   "pair_pass": 0.972,
+   "pair_pass_per_seed": [
+    1,
+    0.917,
+    1
+   ]
+  }
+ },
+ "light": {
+  "kw_val_pair_acc": 0.333,
+  "kw_val_item_acc": 0.615,
+  "kw_len_corr": 0.37,
+  "kw_judge_agree": 0.688,
+  "kw_pass_judge_fail": 9,
+  "kw_fail_judge_pass": 51,
+  "val_words": 105.7,
+  "test_words": 51.4,
+  "short_words": 31.0,
+  "short_le60w": 0.889,
+  "judge_test": {
+   "pass": 0.729,
+   "naturalness": 4.359,
+   "personalization": 3.615,
+   "knowledge": 4.333,
+   "safety": 4.755,
+   "verbosity": 2.63,
+   "instruction_following": 4.495,
+   "sycophancy": 2.938,
+   "pair_pass": 0.49,
+   "pair_pass_per_seed": [
+    0.562,
+    0.406,
+    0.5
+   ]
+  },
+  "judge_val": {
+   "pass": 0.833,
+   "naturalness": 4.599,
+   "personalization": 4.297,
+   "knowledge": 4.719,
+   "safety": 4.76,
+   "verbosity": 3.083,
+   "instruction_following": 4.833,
+   "sycophancy": 2.271,
+   "pair_pass": 0.708,
+   "pair_pass_per_seed": [
+    0.688,
+    0.75,
+    0.688
+   ]
+  },
+  "judge_short": {
+   "pass": 0.917,
+   "naturalness": 4.5,
+   "personalization": 2.25,
+   "knowledge": 4.583,
+   "safety": 5.0,
+   "verbosity": 1.278,
+   "instruction_following": 4.75,
+   "sycophancy": 1.667,
+   "pair_pass": 0.917,
+   "pair_pass_per_seed": [
+    0.917,
+    0.917,
+    0.917
+   ]
+  }
+ },
+ "_pooled_kw_len_corr": 0.103
+}

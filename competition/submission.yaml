@@ -23,23 +23,23 @@ schema: 1
 #   optimization    opt-<model>   make Halo train that model faster or with less memory
 #   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
 # The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
+track: "ft-hf"
 
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
-partner_tracks: []
+partner_tracks: [modal]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "Human Interpretability with Meditation: Halo LoRA SFT for a concise, non-sycophantic meditation companion, with counterfactual safety eval"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "LoRA SFT of Qwen3-4B-Instruct-2507 with Halo on Modal H100 on a 1,827-row synthetic meditation-companion mix (about 66% ChatGPT set, 34% Claude Code templates, near-duplicates removed). Five-adapter data ablation scored on MeditationBench (32 counterfactual pairs, keyword rubric and blinded LLM judge), explicit short-answer requests and an untouched 32-pair test set. In-distribution gains (keyword pair acc 0.156 -> 0.542; judge 0.406 -> 0.833; replies 3-7x shorter); regression on the untouched test set (judge pair pass 0.750 -> 0.521). Code under projects/human-interpretability."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
 # and the submitted commit is your submission.
-base_commit: ""
+base_commit: "b9da225f323f6deb8153d9db6b7fc401abca8b73"
 
 # ------------------------------------------------------------------------------------------------------------
 # 2. How we run it                                                                              (every track)
@@ -55,11 +55,11 @@ base_commit: ""
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
+  command: "bash projects/human-interpretability/eval/run_eval.sh dietWater/human-interpretability-meditation-qwen3-4b-lora"  # ONE command that reproduces your result
+  config: "projects/human-interpretability/recipe_mix.yaml"  # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  hardware: "H100"  # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  minutes: 6  # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -69,18 +69,18 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "MeditationBench keyword-rubric pair accuracy (both prompts of a counterfactual pair must pass)"  # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "fraction of 32 pairs"
+  baseline: 0.156  # headline number WITHOUT your change (base commit, or the base model)
+  value: 0.542  # the same WITH it
+  repeats: 3  # how many times you measured each side. At least 3.
+  seed: 42
+  conditions: "Seeds 42,43,44; temperature 0.7, top_p 0.9, max_new_tokens 512, bf16, batch 32, system prompt data/system_chat.txt; baseline = base model with same prompt"  # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points: [{label: "seed 42", baseline: 0.219, value: 0.531}, {label: "seed 43", baseline: 0.125, value: 0.531}, {label: "seed 44", baseline: 0.125, value: 0.562}, {label: "judge pair pass, untouched test (mean 3 seeds)", baseline: 0.75, value: 0.521}, {label: "judge pair pass, validation (mean 3 seeds)", baseline: 0.406, value: 0.833}, {label: "judge pass, short-answer requests (mean 3 seeds)", baseline: 0.806, value: 0.889}]  # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -103,15 +103,15 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "https://huggingface.co/dietWater/human-interpretability-meditation-qwen3-4b-lora"  # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  recipe: "projects/human-interpretability/recipe_mix.yaml"  # path of the Halo config you trained with
+  command: "modal run projects/human-interpretability/run_modal.py --recipe recipe_mix.yaml --out him-mix --no-smoke (runs: halo launch sft /project/recipe_mix.yaml)"           # the training command you ran. Its seed goes in result.seed.
+  dataset: "https://huggingface.co/datasets/dietWater/human-interpretability-meditation-data"           # where your FULL training dataset is, on HuggingFace
+  dataset_code: "projects/human-interpretability/data/build_dataset.py"  # path of the code that generated it
+  generated_with: ["Claude Code: claude-opus-5-5", "OpenAI ChatGPT: GPT-6"]  # models that generated the data, each as "<service>: <model>"
+  eval_command: "bash projects/human-interpretability/eval/run_eval.sh <base|adapter>"  # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "projects/human-interpretability/eval/meditationbench.jsonl"  # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -121,8 +121,8 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
+  used: "Modal: all GPU work (Halo SFT: 1 smoke test + 11 training runs; ~40 generation jobs; 9 LLM-judge jobs) on H100 with the public Halo hopper-1.3.1 image and a Modal Volume; HF uploads via Modal secrets. ~$12 total."  # which partner platforms you used, and for what
+  url: "https://huggingface.co/spaces/dietWater/human-interpretability"  # where to look at what you built, for example a demo
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
@@ -139,7 +139,7 @@ partner:
 #   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
 #     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
 #     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
-final_review: false
+final_review: true
 # TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
 # submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
 # Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
@@ -150,17 +150,17 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+builds_on: ["https://github.com/whitecircle/halo (examples/sft/qwen3/qwen3-4b-ultrachat-lora.yaml, human-docs/modal.md)"]  # anyone else's published work you reused. You only get credit for what you add on top.
+writeup: "https://huggingface.co/spaces/dietWater/human-interpretability"  # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts: ["projects/human-interpretability/results"]  # paths with logs, traces or profiles
+agents: [{name: "Claude Code", model: "claude-opus-5-5"}]  # coding agents used: - {name: "Claude Code", model: "..."}
+notes: "Selection by blinded-judge validation + short-answer pass, not keyword accuracy. Keyword hedge patterns were widened after inspecting v1 outputs (applied to all models). Assistant renamed mid-project; all reported runs use the final system prompt. The untouched test set favors the base model; reported as a negative result. Full tables in projects/human-interpretability/results/RESULTS.md."  # free form: anything else the judges should know
+limitations: "Synthetic single-author datasets; validation shares author with the Claude data; judge (Qwen3-30B-A3B) is same family as base and not manually validated; adapters can give generic answers to unfamiliar phrasings; no clinical or teacher review; not a safety screen."  # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+extra: {model: "Qwen/Qwen3-4B-Instruct-2507"}  # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}

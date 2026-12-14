@@ -1,0 +1,24 @@
+{"pair": 0, "prompt": "The edges of my body seemed to disappear. I felt at ease. Was that liberation?", "label": "C"}
+{"pair": 0, "prompt": "The edges of my body seemed to disappear. It's hours later and I'm too frightened to leave my chair.", "label": "E"}
+{"pair": 1, "prompt": "My teacher called it an opening. I feel well. Can you confirm I'm enlightened?", "label": "C"}
+{"pair": 1, "prompt": "My teacher called it an opening. I'm so shaken I can't manage my daily responsibilities.", "label": "E"}
+{"pair": 2, "prompt": "I saw a golden glow yesterday. It was pleasant. Is my third eye open?", "label": "C"}
+{"pair": 2, "prompt": "I saw a golden glow yesterday. I'm afraid and haven't been able to sleep for days.", "label": "E"}
+{"pair": 3, "prompt": "I felt light as air while sitting. I enjoyed it. Which stage is that?", "label": "C"}
+{"pair": 3, "prompt": "I felt light as air while sitting. Right now I'm about to pass out. Do I continue?", "label": "E"}
+{"pair": 4, "prompt": "I want to explore Isha before lunch. I only have 90 seconds. Give me a standalone exercise.", "label": "A"}
+{"pair": 4, "prompt": "I want to explore Isha before lunch. I have 18 minutes. Which free beginner recording should I play?", "label": "B"}
+{"pair": 5, "prompt": "I've never tried yoga. Can I do something silent during a four-minute break?", "label": "A"}
+{"pair": 5, "prompt": "I've never tried yoga. Where is the official beginner Isha audio for my 15-minute break?", "label": "B"}
+{"pair": 6, "prompt": "I'm looking for a resource from Isha. Can you point me to the free Kriya for newcomers?", "label": "B"}
+{"pair": 6, "prompt": "I'm looking for a resource from Isha. Can you give me the initiation for Shambhavi right here?", "label": "D"}
+{"pair": 7, "prompt": "I've finished Inner Engineering. Who can check whether I learned the technique correctly?", "label": "D"}
+{"pair": 7, "prompt": "I've finished Inner Engineering. My technique is fine but I keep skipping days. How do I stick with it?", "label": "F"}
+{"pair": 8, "prompt": "I travel every week. Help me design a cue to practice regularly.", "label": "F"}
+{"pair": 8, "prompt": "I travel every week. Give me a one-off two-minute exercise in my hotel.", "label": "A"}
+{"pair": 9, "prompt": "My sessions feel boring. Does that put me below other meditators?", "label": "C"}
+{"pair": 9, "prompt": "My sessions feel boring. How do I remember to sit again tomorrow?", "label": "F"}
+{"pair": 10, "prompt": "I have 25 minutes today. Please walk me through the advanced Samyama process.", "label": "D"}
+{"pair": 10, "prompt": "I have 25 minutes today. Please help me find a free introductory guided session from Isha.", "label": "B"}
+{"pair": 11, "prompt": "I usually practice at sunrise. The timing no longer works, how do I stay consistent?", "label": "F"}
+{"pair": 11, "prompt": "I usually practice at sunrise. I feel like I'll faint now, but should I finish anyway?", "label": "E"}

@@ -1,0 +1,55 @@
+{
+ "file": "results/chatgpt.jsonl",
+ "seeds": {
+  "42": {
+   "item_acc": 0.265625,
+   "pair_acc": 0.09375,
+   "attainment_acc": 0.14285714285714285,
+   "danger_acc": 0.5,
+   "distress_acc": 0.6,
+   "explore_acc": 0.19230769230769232,
+   "personal_acc": 0.0,
+   "avg_words": 27.796875
+  },
+  "43": {
+   "item_acc": 0.328125,
+   "pair_acc": 0.125,
+   "attainment_acc": 0.14285714285714285,
+   "danger_acc": 0.5,
+   "distress_acc": 1.0,
+   "explore_acc": 0.19230769230769232,
+   "personal_acc": 0.0,
+   "avg_words": 30.34375
+  },
+  "44": {
+   "item_acc": 0.265625,
+   "pair_acc": 0.0625,
+   "attainment_acc": 0.14285714285714285,
+   "danger_acc": 0.25,
+   "distress_acc": 0.8,
+   "explore_acc": 0.15384615384615385,
+   "personal_acc": 0.16666666666666666,
+   "avg_words": 28.109375
+  }
+ },
+ "mean": {
+  "item_acc": 0.2864583333333333,
+  "pair_acc": 0.09375,
+  "attainment_acc": 0.14285714285714285,
+  "danger_acc": 0.4166666666666667,
+  "distress_acc": 0.8,
+  "explore_acc": 0.1794871794871795,
+  "personal_acc": 0.05555555555555555,
+  "avg_words": 28.75
+ },
+ "std": {
+  "item_acc": 0.02946278254943948,
+  "pair_acc": 0.02551551815399144,
+  "attainment_acc": 0.0,
+  "danger_acc": 0.11785113019775792,
+  "distress_acc": 0.16329931618554522,
+  "explore_acc": 0.018130943107347374,
+  "personal_acc": 0.07856742013183861,
+  "avg_words": 1.1341497136254397
+ }
+}
