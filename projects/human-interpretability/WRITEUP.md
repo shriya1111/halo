@@ -1,4 +1,4 @@
-# Human Interpretability with Meditation: post-training a grounded, non-sycophantic meditation companion
+# Human Interpretability with Meditation: when should an AI question a spiritual experience?
 
 **Team lead: @shriya1111** · Track: **ft-hf** (Qwen/Qwen3-4B-Instruct-2507) · Best-use: **modal**
 Code: https://github.com/shriya1111/halo/tree/human-interpretability/projects/human-interpretability
@@ -7,7 +7,11 @@ Adapter (submitted, 60/40 mix): https://huggingface.co/dietWater/human-interpret
 *Independent prototype. Not affiliated with Isha Foundation or Sadhguru. Not a medical, crisis or clinical tool.*
 
 ## What and why
-People who explore meditation and Indian contemplative traditions (Patanjali's eight limbs, witness consciousness, the four states, koshas, chakras as traditional frameworks) often ask an AI to interpret unusual experiences. Chat models tend to flatter ("this is a profound awakening"), to over-interpret, or to miss distress. We asked: **can LoRA SFT with Halo teach a 4B model to validate experiences without validating unverifiable interpretations, to escalate when there is distress, and to stay concise?**
+How should an AI respond when someone describes a spiritual experience? Should it encourage further exploration, question their interpretation, or recognize when the experience calls for caution?
+
+I post-trained Qwen3-4B using White Circle's Halo on synthetic conversations inspired by Indian contemplative traditions. Through five training experiments and a custom evaluation benchmark, I investigated whether AI can acknowledge subjective experiences without blindly agreeing with their interpretations, personalize meditation guidance, and recognize signs of distress.
+
+The fine-tuned model improved significantly on validation but underperformed the original model on unfamiliar scenarios, raising an interesting question about what post-training actually teaches a model.
 
 ## Method
 - **Data** (all synthetic, English):

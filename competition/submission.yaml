@@ -31,10 +31,10 @@ track: "ft-hf"
 partner_tracks: [modal]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "Human Interpretability with Meditation: Halo LoRA SFT for a concise, non-sycophantic meditation companion, with counterfactual safety eval"
+title: "Human Interpretability with Meditation: when should an AI question a spiritual experience?"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "LoRA SFT of Qwen3-4B-Instruct-2507 with Halo on Modal H100 on a 1,827-row synthetic meditation-companion mix (about 66% ChatGPT set, 34% Claude Code templates, near-duplicates removed). Five-adapter data ablation scored on MeditationBench (32 counterfactual pairs, keyword rubric and blinded LLM judge), explicit short-answer requests and an untouched 32-pair test set. In-distribution gains (keyword pair acc 0.156 -> 0.542; judge 0.406 -> 0.833; replies 3-7x shorter); regression on the untouched test set (judge pair pass 0.750 -> 0.521). Code under projects/human-interpretability."
+description: "How should an AI respond when someone describes a spiritual experience? Should it encourage further exploration, question their interpretation, or recognize when the experience calls for caution? I post-trained Qwen3-4B using White Circle's Halo on synthetic conversations inspired by Indian contemplative traditions. Through five training experiments and a custom evaluation benchmark, I investigated whether AI can acknowledge subjective experiences without blindly agreeing with their interpretations, personalize meditation guidance, and recognize signs of distress. The fine-tuned model improved significantly on validation but underperformed the original model on unfamiliar scenarios, raising an interesting question about what post-training actually teaches a model. Numbers (mean of 3 seeds): MeditationBench keyword pair accuracy 0.156 -> 0.542; blinded-judge validation pair pass 0.406 -> 0.833; untouched test set 0.750 -> 0.521. Code under projects/human-interpretability."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
