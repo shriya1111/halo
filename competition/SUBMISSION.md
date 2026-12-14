@@ -41,3 +41,4 @@ Synthetic single-author data; the validation set shares an author with the Opus 
 ## Acknowledgment
 
 - Rules read and accepted by: @shriya1111, 2026-12-13
+- Rules read and accepted by: @roshanr11, 2026-12-13
