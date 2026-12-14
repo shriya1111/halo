@@ -8,8 +8,8 @@ Human Interpretability with Meditation is a LoRA adapter on `Qwen/Qwen3-4B-Instr
 
 ```mermaid
 flowchart LR
-  A[Seed: 48 starter scenarios] --> B[build_dataset.py<br/>Claude templates, 1130 rows]
-  C[ChatGPT set, 1292 rows] --> D[build_mix.py<br/>near-dup filter, 60/40, length strata]
+  A[Seed: 48 starter scenarios] --> B[build_dataset.py<br/>Opus 5.5 templates, 1130 rows]
+  C[Astra 6.3 set, 1292 rows] --> D[build_mix.py<br/>near-dup filter, 60/40, length strata]
   B --> D
   B --> T1[Halo SFT LoRA<br/>Modal H100]
   D --> T2[Halo SFT LoRA ablations]
@@ -24,7 +24,7 @@ flowchart LR
 ```bash
 pip install modal && modal setup        # Modal secret huggingface-secret (read) for downloads
 python data/build_dataset.py            # -> data/train.jsonl (deterministic, seed 42)
-python data/build_mix.py <chatgpt_train.jsonl>   # -> data/train_mix.jsonl (60/40 target, near-dup filtered)
+python data/build_mix.py <astra_train.jsonl>   # -> data/train_mix.jsonl (60/40 target, near-dup filtered)
 modal run run_modal.py --recipe recipe_mix.yaml --out him-mix --no-smoke   # Halo SFT, ~6 min train on H100
 modal run run_modal.py::generate --adapter /mnt/halo/him-mix/checkpoint-222 --tag mix
 python eval/score_bench.py results/base.jsonl results/mix.jsonl
@@ -32,4 +32,4 @@ python eval/score_bench.py results/base.jsonl results/mix.jsonl
 bash eval/run_eval.sh base
 bash eval/run_eval.sh dietWater/human-interpretability-meditation-qwen3-4b-lora
 ```
-Files: `recipe_mix.yaml` (submitted recipe), `recipe_{chat,combined,chatgpt,mix_light}.yaml` (ablations), `run_modal.py` (train / generate / judge / push), `eval/` (bench builder, generator, rubric scorer, judge), `results/` (raw generations + scores).
+Files: `recipe_mix.yaml` (submitted recipe), `recipe_{chat,combined,astra,mix_light}.yaml` (ablations), `run_modal.py` (train / generate / judge / push), `eval/` (bench builder, generator, rubric scorer, judge), `results/` (raw generations + scores).

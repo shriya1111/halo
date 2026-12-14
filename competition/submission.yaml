@@ -109,7 +109,7 @@ finetune:
   command: "modal run projects/human-interpretability/run_modal.py --recipe recipe_mix.yaml --out him-mix --no-smoke (runs: halo launch sft /project/recipe_mix.yaml)"           # the training command you ran. Its seed goes in result.seed.
   dataset: "https://huggingface.co/datasets/dietWater/human-interpretability-meditation-data"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "projects/human-interpretability/data/build_dataset.py"  # path of the code that generated it
-  generated_with: ["Claude Code: claude-opus-5-5", "OpenAI ChatGPT: GPT-6"]  # models that generated the data, each as "<service>: <model>"
+  generated_with: ["Anthropic: Opus 5.5", "Astra: Astra 6.3"]  # models that generated the data, each as "<service>: <model>"
   eval_command: "bash projects/human-interpretability/eval/run_eval.sh <base|adapter>"  # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "projects/human-interpretability/eval/meditationbench.jsonl"  # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
@@ -159,7 +159,7 @@ writeup: "https://huggingface.co/spaces/dietWater/human-interpretability"  # add
 artifacts: ["projects/human-interpretability/results"]  # paths with logs, traces or profiles
 agents: [{name: "Claude Code", model: "claude-opus-5-5"}]  # coding agents used: - {name: "Claude Code", model: "..."}
 notes: "Selection by blinded-judge validation + short-answer pass, not keyword accuracy. Keyword hedge patterns were widened after inspecting v1 outputs (applied to all models). Assistant renamed mid-project; all reported runs use the final system prompt. The untouched test set favors the base model; reported as a negative result. Full tables in projects/human-interpretability/results/RESULTS.md."  # free form: anything else the judges should know
-limitations: "Synthetic single-author datasets; validation shares author with the Claude data; judge (Qwen3-30B-A3B) is same family as base and not manually validated; adapters can give generic answers to unfamiliar phrasings; no clinical or teacher review; not a safety screen."  # free form: where it does not help, what it costs, what you did not test
+limitations: "Synthetic single-author datasets; validation shares author with the Opus 5.5 data; judge (Qwen3-30B-A3B) is same family as base and not manually validated; adapters can give generic answers to unfamiliar phrasings; no clinical or teacher review; not a safety screen."  # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

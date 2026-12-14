@@ -1,9 +1,9 @@
 {
- "chatgpt_raw": 1292,
- "chatgpt_dedup": 1197,
- "claude_raw": 1130,
- "claude_dedup": 630,
- "claude_used": 630,
+ "astra_raw": 1292,
+ "astra_dedup": 1197,
+ "opus_raw": 1130,
+ "opus_dedup": 630,
+ "opus_used": 630,
  "mix": 1827,
- "share_chatgpt": 0.655
+ "share_astra": 0.655
 }

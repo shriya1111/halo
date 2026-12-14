@@ -12,7 +12,7 @@
 
 ## What changed and why
 
-Human Interpretability with Meditation post-trains Qwen3-4B-Instruct-2507 with a Halo LoRA SFT recipe (`projects/human-interpretability/recipe_mix.yaml`, r16/α32, 2 epochs, one Modal H100) on a 1,827-row synthetic meditation-companion mix (about 66% ChatGPT set and 34% Claude Code templates, near-duplicates removed), to validate contemplative experiences without confirming unverifiable spiritual claims, to escalate distress, and to stay concise. We ran a five-adapter data ablation (Claude-template set, ChatGPT set, naive concatenation, 60/40 deduplicated mix, light mix) and built MeditationBench, 32 counterfactual prompt pairs where one detail flips the correct behaviour. The submitted adapter (the 60/40 mix) was selected by blinded-judge validation and short-answer pass rates, not by keyword accuracy.
+Human Interpretability with Meditation post-trains Qwen3-4B-Instruct-2507 with a Halo LoRA SFT recipe (`projects/human-interpretability/recipe_mix.yaml`, r16/α32, 2 epochs, one Modal H100) on a 1,827-row synthetic meditation-companion mix (about 66% Astra 6.3 set and 34% Opus 5.5 templates, near-duplicates removed), to validate contemplative experiences without confirming unverifiable spiritual claims, to escalate distress, and to stay concise. We ran a five-adapter data ablation (Opus 5.5 template set, Astra 6.3 set, naive concatenation, 60/40 deduplicated mix, light mix) and built MeditationBench, 32 counterfactual prompt pairs where one detail flips the correct behaviour. The submitted adapter (the 60/40 mix) was selected by blinded-judge validation and short-answer pass rates, not by keyword accuracy.
 
 ## Result
 
@@ -36,7 +36,7 @@ White Circle Halo (examples/sft/qwen3/qwen3-4b-ultrachat-lora.yaml, human-docs/m
 
 ## Limits
 
-Synthetic single-author data; the validation set shares an author with the Claude data; the LLM judge (Qwen3-30B-A3B) is the same family as the base model and was not manually validated; the adapter can give generic answers to unfamiliar phrasings and loses to the base model on the untouched test set; no clinical or teacher review; not a safety or crisis tool.
+Synthetic single-author data; the validation set shares an author with the Opus 5.5 data; the LLM judge (Qwen3-30B-A3B) is the same family as the base model and was not manually validated; the adapter can give generic answers to unfamiliar phrasings and loses to the base model on the untouched test set; no clinical or teacher review; not a safety or crisis tool.
 
 ## Acknowledgment
 

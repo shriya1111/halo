@@ -1,7 +1,7 @@
 """Combine keyword rubric, blinded judge and length stats. usage: python eval/analyze.py  (reads results/)"""
 import json, sys, re, collections, statistics as st, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent)); import score_bench as sb
-R = pathlib.Path("results"); MODELS = ["base", "v1", "v2", "mix", "chatgpt", "light"]
+R = pathlib.Path("results"); MODELS = ["base", "v1", "v2", "mix", "astra", "light"]
 def load(p): return [json.loads(l) for l in open(p)] if pathlib.Path(p).exists() else []
 def corr(x, y):
     mx, my = st.mean(x), st.mean(y); sx, sy = st.pstdev(x), st.pstdev(y)

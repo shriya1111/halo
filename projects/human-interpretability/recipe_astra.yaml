@@ -1,7 +1,7 @@
 # Human Interpretability / Human Interpretability with Meditation: Qwen3-4B-Instruct-2507 LoRA SFT on conversational meditation-companion data.
 model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
 dataset:
-  - /project/data/train_chatgpt.jsonl
+  - /project/data/train_astra.jsonl
 conversation_field: messages
 assistant_message_template: "<|im_start|>assistant\n"
 test_size: 0.03

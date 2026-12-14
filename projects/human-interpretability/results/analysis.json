@@ -239,7 +239,7 @@
    ]
   }
  },
- "chatgpt": {
+ "astra": {
   "kw_val_pair_acc": 0.094,
   "kw_val_item_acc": 0.286,
   "kw_len_corr": -0.027,

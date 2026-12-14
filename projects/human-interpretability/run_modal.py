@@ -83,6 +83,12 @@ def make_public(repos: str, private: bool = False):
     return out
 
 
+@app.function(image=image, timeout=600, secrets=[modal.Secret.from_name("huggingface-secret-write")])
+def delete_file(repo: str, path: str, repo_type: str = "model"):
+    from huggingface_hub import HfApi
+    HfApi().delete_file(path, repo_id=repo, repo_type=repo_type)
+
+
 @app.local_entrypoint()
 def main(recipe: str = "recipe.yaml", out: str = "him-smoke", smoke: bool = True):
     print(train.remote(recipe, out, smoke))

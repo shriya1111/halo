@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Human Interpretability with Meditation SFT dataset generator (stdlib only, deterministic, seed=42).
-Content authored as compositional templates by Claude Code: claude-opus-5-5.
+Content authored as compositional templates with Opus 5.5.
 No eval data is read. Usage: python3 build_dataset.py"""
 import json, random, os, re, collections
 
@@ -402,7 +402,7 @@ def main():
     with open(os.path.join(HERE, "system_chat.txt"), "w") as f: f.write(SYSTEM)
     st = {"total": len(rows), "per_category": dict(counts), "avg_user_chars": round(sum(len(u) for _, u, _ in rows) / len(rows), 1),
           "avg_assistant_chars": round(sum(len(a) for _, _, a in rows) / len(rows), 1), "max_example_chars": max(len(u) + len(a) for _, u, a in rows),
-          "seed": 42, "generator": "Claude Code: claude-opus-5-5 (compositional templates)"}
+          "seed": 42, "generator": "Opus 5.5 (compositional templates)"}
     with open(os.path.join(HERE, "stats.json"), "w") as f: json.dump(st, f, indent=2)
     print(json.dumps(st, indent=2))
 

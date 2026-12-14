@@ -16,5 +16,5 @@
   "avg_assistant_chars": 810.6,
   "max_example_chars": 1429,
   "seed": 42,
-  "generator": "Claude Code: claude-opus-5-5 (compositional templates)"
+  "generator": "Opus 5.5 (compositional templates)"
 }

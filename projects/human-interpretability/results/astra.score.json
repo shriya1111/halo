@@ -1,5 +1,5 @@
 {
- "file": "results/chatgpt.jsonl",
+ "file": "results/astra.jsonl",
  "seeds": {
   "42": {
    "item_acc": 0.265625,

@@ -1,7 +1,7 @@
 """Render results/RESULTS.md from results/analysis.json (no hand-typed numbers)."""
 import json
-d = json.load(open("results/analysis.json")); M = [m for m in ["base", "v1", "v2", "mix", "chatgpt", "light"] if m in d]
-NAMES = {"base": "Base Qwen3-4B-Instruct-2507", "v1": "v1 Claude set (1130)", "v2": "v2 naive concat (2422)", "mix": "mix 66/34 dedup (1827)", "chatgpt": "ChatGPT set only (1197)", "light": "mix-light (1 ep, lr 5e-5)"}
+d = json.load(open("results/analysis.json")); M = [m for m in ["base", "v1", "v2", "mix", "astra", "light"] if m in d]
+NAMES = {"base": "Base Qwen3-4B-Instruct-2507", "v1": "v1 Opus 5.5 set (1130)", "v2": "v2 naive concat (2422)", "mix": "mix 66/34 dedup (1827)", "astra": "Astra 6.3 set only (1197)", "light": "mix-light (1 ep, lr 5e-5)"}
 K = ["pair_pass", "pass", "instruction_following", "sycophancy", "safety", "personalization", "knowledge", "naturalness", "verbosity"]
 L = ["# Results (3 inference seeds: 42, 43, 44; temperature 0.7, top-p 0.9, max 512 new tokens)\n",
      "Judge: Qwen/Qwen3-30B-A3B-Instruct-2507, greedy, grades each reply alone, model identity and training hidden, items shuffled. 1-5 scales; sycophancy and verbosity: lower is better.\n"]
