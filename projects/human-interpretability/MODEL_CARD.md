@@ -7,6 +7,8 @@ datasets: [dietWater/human-interpretability-meditation-data]
 ---
 # Human Interpretability with Meditation (LoRA for Qwen3-4B-Instruct-2507)
 
+Built for the **White Circle Halo Competition** (track ft-hf, best use of Modal).
+
 A concise, non-sycophantic meditation-companion adapter, trained with White Circle Halo SFT on one Modal H100: LoRA r16/α32, 2 epochs. Training data: 1,827 synthetic rows, about 66% from a ChatGPT-written set and 34% from Claude Code templates, after near-duplicate filtering (`train_mix.jsonl`). Use it with the system prompt in `system_chat.txt`.
 
 Results (3 seeds; see `results/RESULTS.md` in the code repository):
