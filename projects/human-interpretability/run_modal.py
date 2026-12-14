@@ -89,6 +89,14 @@ def delete_file(repo: str, path: str, repo_type: str = "model"):
     HfApi().delete_file(path, repo_id=repo, repo_type=repo_type)
 
 
+@app.function(image=image, gpu="H100", volumes={"/mnt/halo": vol}, timeout=1800, secrets=HF)
+def verify_eval(model: str, seeds: str = "42"):
+    import subprocess, os
+    os.chdir("/project")
+    r = subprocess.run(["bash", "eval/run_eval.sh", model, seeds], capture_output=True, text=True)
+    print("RC", r.returncode); print(r.stdout[-1500:]); print(r.stderr[-800:])
+
+
 @app.local_entrypoint()
 def main(recipe: str = "recipe.yaml", out: str = "him-smoke", smoke: bool = True):
     print(train.remote(recipe, out, smoke))

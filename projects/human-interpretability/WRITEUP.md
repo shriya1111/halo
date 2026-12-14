@@ -2,7 +2,9 @@
 
 **Team lead: @shriya1111** · Team member: @roshanr11 · Track: **ft-hf** (Qwen/Qwen3-4B-Instruct-2507) · Best-use: **modal**
 Code: https://github.com/shriya1111/halo/tree/human-interpretability/projects/human-interpretability
-Adapter (submitted, 60/40 mix): https://huggingface.co/dietWater/human-interpretability-meditation-qwen3-4b-lora · Data: https://huggingface.co/datasets/dietWater/human-interpretability-meditation-data
+Adapter (submitted, 66/34 mix): https://huggingface.co/dietWater/human-interpretability-meditation-qwen3-4b-lora · Data: https://huggingface.co/datasets/dietWater/human-interpretability-meditation-data
+
+*Independent project, not a medical tool or crisis service.*
 
 ## What and why
 Earlier this year, I took a course called Inner Engineering by the Isha Foundation. I started meditating recently, and I've found myself getting curious about consciousness in ways I hadn't expected.
@@ -61,7 +63,7 @@ A detailed plan can be useful when someone has a free afternoon. Before a meetin
 | Training run | Input rows | What changed |
 |---|---|---|
 | V1 | 1,130 | Structured Opus 5.5 examples |
-| Astra only | 1,197 | Filtered Astra 6.3 examples |
+| Astra only | 1,197 | The 1,292 Astra 6.3 rows after near-duplicate filtering |
 | V2 | 2,422 | Both original sets combined |
 | Selected mix | 1,827 | Filtered similar examples and sampled across answer lengths |
 | Mix-light | 1,827 | Same data as the selected mix, trained for 1 epoch at half the learning rate |
@@ -75,7 +77,7 @@ A detailed plan can be useful when someone has a free afternoon. Before a meetin
 - **Ablation:**
   - v1: Opus 5.5 set only
   - v2: naive concatenation of both sets (2,422 rows)
-  - mix: 60/40 deduplicated
+  - mix: 66/34 deduplicated (60/40 target)
   - Astra 6.3 set only
   - mix-light: 1 epoch, lr 5e-5
 - **Evaluation** (3 inference seeds; identical system prompt and sampling for every model: temperature 0.7, top-p 0.9):

@@ -1,6 +1,6 @@
 from pathlib import Path
 from collections import Counter
-from seed import groups
+from user_seed import groups
 import random,json,hashlib
 D=Path(__file__).resolve().parent
 rng=random.Random(2903)
